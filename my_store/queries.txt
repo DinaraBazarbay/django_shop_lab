@@ -1,0 +1,18 @@
+# 1. Импорт және Санаттарды құру
+from shop.models import Category, Product
+c1 = Category.objects.create(name="Смартфондар")
+... (және басқалары)
+
+# 2. Тауарларды қосу
+Product.objects.create(title="iPhone 15", price=450000, category=c1)
+...
+
+# 3. Фильтрация
+Product.objects.filter(price__gte=300000, title__icontains="Samsung")
+
+# 4. Сұрыптау
+Product.objects.order_by('-price')
+
+# 5. Жаңарту және Жою
+Product.objects.filter(price__lt=100000).update(is_published=False)
+Product.objects.filter(title__icontains="Xiaomi").delete()db.sqlite3
